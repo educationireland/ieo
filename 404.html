@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting...</title>
+    <script>
+      const segment = 1;
+      const redirect = sessionStorage.redirect;
+      delete sessionStorage.redirect;
+
+      if (redirect && redirect != location.href) {
+        const path = redirect.replace(location.origin, "");
+        history.replaceState(null, null, path);
+      }
+
+      // Simple implementation for GitHub Pages
+      const path = window.location.pathname;
+      const search = window.location.search;
+      const hash = window.location.hash;
+
+      if (path !== "/ieo/") {
+        window.location.href =
+          window.location.origin + "/ieo/#" + path + search + hash;
+      }
+    </script>
+    <meta http-equiv="refresh" content="0; URL=/ieo/" />
+  </head>
+  <body>
+    <h1>Redirecting...</h1>
+    <a href="/ieo/">Click here if you are not redirected</a>
+  </body>
+</html>
